@@ -27,5 +27,24 @@
   },
   "application_credentials": {
     "description": "Aktiviere die Google People API und erstelle OAuth-Anmeldedaten vom Typ Webanwendung. Als Redirect-URI muss https://my.home-assistant.io/redirect/oauth eingetragen sein. [Google Cloud Console]({console_url})"
+  },
+  "entity": {
+    "sensor": {
+      "contact_count": {
+        "name": "Google Phonebook Kontakte"
+      },
+      "last_sync": {
+        "name": "Google Phonebook Letzte Synchronisierung"
+      },
+      "call_log": {
+        "name": "Google Phonebook Anrufprotokoll"
+      },
+      "missed_calls": {
+        "name": "Google Phonebook Verpasste Anrufe"
+      },
+      "last_call": {
+        "name": "Google Phonebook Letzter Anruf"
+      }
+    }
   }
 }
