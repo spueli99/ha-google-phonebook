@@ -103,28 +103,22 @@ class GooglePhonebookOptionsFlow(config_entries.OptionsFlow):
         self,
         user_input: dict[str, Any] | None = None,
     ) -> FlowResult:
-        errors: dict[str, str] = {}
         if user_input is not None:
-            try:
-                country_code = _country_code(user_input[CONF_COUNTRY_CODE])
-            except vol.Invalid:
-                errors[CONF_COUNTRY_CODE] = "country_code"
-            else:
-                max_entries = user_input[CONF_CALL_LOG_MAX_ENTRIES]
-                sensor_entries = min(
-                    user_input[CONF_CALL_LOG_SENSOR_ENTRIES],
-                    max_entries,
-                )
-                return self.async_create_entry(
-                    title="",
-                    data={
-                        CONF_COUNTRY_CODE: country_code,
-                        CONF_CALL_LOG_MAX_ENTRIES: max_entries,
-                        CONF_CALL_LOG_SENSOR_ENTRIES: sensor_entries,
-                    },
-                )
+            max_entries = user_input[CONF_CALL_LOG_MAX_ENTRIES]
+            sensor_entries = min(
+                user_input[CONF_CALL_LOG_SENSOR_ENTRIES],
+                max_entries,
+            )
+            return self.async_create_entry(
+                title="",
+                data={
+                    CONF_COUNTRY_CODE: user_input[CONF_COUNTRY_CODE],
+                    CONF_CALL_LOG_MAX_ENTRIES: max_entries,
+                    CONF_CALL_LOG_SENSOR_ENTRIES: sensor_entries,
+                },
+            )
 
-        current = user_input if user_input is not None else self.config_entry.options
+        current = self.config_entry.options
         schema = vol.Schema(
             {
                 vol.Required(
@@ -133,7 +127,7 @@ class GooglePhonebookOptionsFlow(config_entries.OptionsFlow):
                         CONF_COUNTRY_CODE,
                         DEFAULT_COUNTRY_CODE,
                     ),
-                ): str,
+                ): vol.All(str, _country_code),
                 vol.Required(
                     CONF_CALL_LOG_MAX_ENTRIES,
                     default=current.get(
@@ -150,4 +144,4 @@ class GooglePhonebookOptionsFlow(config_entries.OptionsFlow):
                 ): vol.All(vol.Coerce(int), vol.Range(min=0, max=50)),
             }
         )
-        return self.async_show_form(step_id="init", data_schema=schema, errors=errors)
+        return self.async_show_form(step_id="init", data_schema=schema)
