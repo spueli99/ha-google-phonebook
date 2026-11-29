@@ -44,6 +44,8 @@ class PhonebookBaseSensor(
     CoordinatorEntity[GooglePhonebookCoordinator],
     SensorEntity,
 ):
+    _attr_has_entity_name = True
+
     def __init__(
         self,
         coordinator: GooglePhonebookCoordinator,
@@ -54,7 +56,7 @@ class PhonebookBaseSensor(
 
 
 class ContactCountSensor(PhonebookBaseSensor):
-    _attr_name = "Google Phonebook Kontakte"
+    _attr_translation_key = "contact_count"
     _attr_icon = "mdi:contacts"
 
     def __init__(self, coordinator, entry_id):
@@ -67,7 +69,7 @@ class ContactCountSensor(PhonebookBaseSensor):
 
 
 class LastSyncSensor(PhonebookBaseSensor):
-    _attr_name = "Google Phonebook Letzte Synchronisierung"
+    _attr_translation_key = "last_sync"
     _attr_device_class = SensorDeviceClass.TIMESTAMP
     _attr_icon = "mdi:sync"
 
@@ -81,7 +83,7 @@ class LastSyncSensor(PhonebookBaseSensor):
 
 
 class CallLogCountSensor(PhonebookBaseSensor):
-    _attr_name = "Google Phonebook Anrufprotokoll"
+    _attr_translation_key = "call_log"
     _attr_icon = "mdi:phone-log"
 
     def __init__(self, coordinator, entry_id, sensor_entries):
@@ -109,7 +111,7 @@ class CallLogCountSensor(PhonebookBaseSensor):
 
 
 class MissedCallsSensor(PhonebookBaseSensor):
-    _attr_name = "Google Phonebook Verpasste Anrufe"
+    _attr_translation_key = "missed_calls"
     _attr_icon = "mdi:phone-missed"
 
     def __init__(self, coordinator, entry_id):
@@ -122,7 +124,7 @@ class MissedCallsSensor(PhonebookBaseSensor):
 
 
 class LastCallSensor(PhonebookBaseSensor):
-    _attr_name = "Google Phonebook Letzter Anruf"
+    _attr_translation_key = "last_call"
     _attr_icon = "mdi:phone"
 
     def __init__(self, coordinator, entry_id):
